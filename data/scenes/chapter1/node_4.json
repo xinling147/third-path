@@ -1,0 +1,46 @@
+{
+  "node": 4,
+  "name": "地下连廊",
+  "image": "S3_underground.png",
+  "narrative": "地下通道的尽头是一面巨大的玻璃墙，墙后似乎有什么在晃动。玻璃表面覆盖着水汽，隐约可见一个站牌形状的轮廓。通道左侧是通往玻璃区的门，右侧则返回站台。",
+  "hotspots": [
+    {
+      "id": "hotspot_signboard_glass",
+      "type": "third_path",
+      "x": 0.45,
+      "y": 0.15,
+      "width": 0.2,
+      "height": 0.12,
+      "label": "站牌玻璃层",
+      "consumeCondition": false
+    },
+    {
+      "id": "path_to_glass",
+      "type": "choice_a",
+      "x": 0.2,
+      "y": 0.6,
+      "width": 0.2,
+      "height": 0.2,
+      "label": "前往玻璃区"
+    },
+    {
+      "id": "path_to_platform",
+      "type": "choice_b",
+      "x": 0.6,
+      "y": 0.6,
+      "width": 0.2,
+      "height": 0.2,
+      "label": "返回站台"
+    }
+  ],
+  "ghost_sources": [
+    {
+      "id": "ghost_signboard_time",
+      "type": "broadcast",
+      "image": "/images/ghosts/G4_signboard_time.png",
+      "opacity": 0.7,
+      "position": { "x": 0.5, "y": 0.2 }
+    }
+  ],
+  "next_node": 5
+}

@@ -1,0 +1,30 @@
+{
+  "node": 1,
+  "name": "进站",
+  "image": "S1_station_entrance.png",
+  "narrative": "雨夜车站入口，前方是亮着灯的月台通道，右侧是较暗但仍可见的售票亭侧门。地面有积水，站内广播刚刚响过却没听清内容。",
+  "hotspots": [
+    {
+      "id": "path_a",
+      "type": "choice_a",
+      "x": 0.25,
+      "y": 0.4,
+      "width": 0.2,
+      "height": 0.3,
+      "label": "月台通道",
+      "image_overlay": "hotspots/H1_signboard_glass.png"
+    },
+    {
+      "id": "path_b",
+      "type": "choice_b",
+      "x": 0.6,
+      "y": 0.35,
+      "width": 0.18,
+      "height": 0.25,
+      "label": "售票亭",
+      "image_overlay": "hotspots/H1_signboard_glass.png"
+    }
+  ],
+  "ghost_sources": [],
+  "next_node": 2
+}

@@ -1,0 +1,20 @@
+{
+  "node": 7,
+  "name": "结晶",
+  "image": "S5_crystallization.png",
+  "narrative": "记忆如碎片般旋转、聚合，在虚空中形成一枚透明的晶体。每一面都映照着你的一个选择，每一个选择都通向一个未曾踏上的可能。这是独属于你的故事结晶。",
+  "hotspots": [
+    {
+      "id": "ending_crystallization",
+      "type": "edge",
+      "x": 0.3,
+      "y": 0.3,
+      "width": 0.4,
+      "height": 0.4,
+      "label": "结晶点",
+      "consumeCondition": true
+    }
+  ],
+  "ghost_sources": [],
+  "next_node": null
+}

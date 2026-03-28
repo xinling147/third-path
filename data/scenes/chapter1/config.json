@@ -1,0 +1,7 @@
+{
+  "chapter_id": "chapter1",
+  "title": "晚一拍的月台",
+  "theme": "雨夜车站",
+  "nodes": [1, 2, 3, 4, 5, 6, 7],
+  "image_base_path": "/images/scenes/"
+}

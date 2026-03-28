@@ -1,0 +1,19 @@
+{
+  "node": 3,
+  "name": "月台楼梯区",
+  "image": "S2b_staircase.png",
+  "narrative": "楼梯通向下方，台阶边缘的金属扶手反射着冷光。空气中有股潮湿的霉味，墙壁上的指示牌有些模糊，只能勉强辨认出向下的箭头。",
+  "hotspots": [
+    {
+      "id": "path_down",
+      "type": "choice_b",
+      "x": 0.35,
+      "y": 0.5,
+      "width": 0.2,
+      "height": 0.25,
+      "label": "下楼"
+    }
+  ],
+  "ghost_sources": [],
+  "next_node": 4
+}

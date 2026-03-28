@@ -1,0 +1,37 @@
+{
+  "node": 5,
+  "name": "玻璃与倒影",
+  "image": "S4_glass.png",
+  "narrative": "玻璃墙前，你的倒影与真实的你重叠在一起。墙后似乎还有另一个空间，那里的灯光更加昏暗，隐约可见一个相同的月台。广播声从某个地方传来，不再模糊，而是带着某种韵律。",
+  "hotspots": [
+    {
+      "id": "hotspot_broadcast_waves",
+      "type": "third_path",
+      "x": 0.5,
+      "y": 0.25,
+      "width": 0.3,
+      "height": 0.2,
+      "label": "广播声波",
+      "consumeCondition": false
+    },
+    {
+      "id": "path_forward",
+      "type": "choice_a",
+      "x": 0.4,
+      "y": 0.7,
+      "width": 0.2,
+      "height": 0.15,
+      "label": "继续"
+    }
+  ],
+  "ghost_sources": [
+    {
+      "id": "ghost_broadcast_waves",
+      "type": "reflection",
+      "image": "/images/ghosts/G5_broadcast_waves.png",
+      "opacity": 0.5,
+      "position": { "x": 0.5, "y": 0.35 }
+    }
+  ],
+  "next_node": 7
+}

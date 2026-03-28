@@ -1,0 +1,37 @@
+{
+  "node": 2,
+  "name": "月台候车区",
+  "image": "S2_platform.png",
+  "narrative": "雨夜月台，灯光昏黄。一块电子候车牌悬在高处，屏幕闪烁不定，似乎在显示什么却又立即消失。远处传来列车进站的广播声，模糊不清，像是隔着一层水膜。",
+  "hotspots": [
+    {
+      "id": "hotspot_signboard",
+      "type": "third_path",
+      "x": 0.4,
+      "y": 0.2,
+      "width": 0.25,
+      "height": 0.15,
+      "label": "候车牌",
+      "consumeCondition": false
+    },
+    {
+      "id": "path_continue",
+      "type": "choice_a",
+      "x": 0.3,
+      "y": 0.6,
+      "width": 0.2,
+      "height": 0.2,
+      "label": "继续前进"
+    }
+  ],
+  "ghost_sources": [
+    {
+      "id": "ghost_broadcast",
+      "type": "broadcast",
+      "image": "/images/ghosts/G2_broadcast.png",
+      "opacity": 0.6,
+      "position": { "x": 0.5, "y": 0.3 }
+    }
+  ],
+  "next_node": 3
+}

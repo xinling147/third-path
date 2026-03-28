@@ -1,0 +1,37 @@
+{
+  "node": 6,
+  "name": "平行时空站台",
+  "image": "S4_glass_2.png",
+  "narrative": "穿过玻璃，你来到了一个几乎相同却微妙不同的月台。这里的灯光更冷，空气更静。远处的站台上，似乎站着一个与你相同的身影，却在你试图看清时消散。",
+  "hotspots": [
+    {
+      "id": "hotspot_parallel",
+      "type": "third_path",
+      "x": 0.5,
+      "y": 0.3,
+      "width": 0.35,
+      "height": 0.25,
+      "label": "平行站台",
+      "consumeCondition": false
+    },
+    {
+      "id": "path_forward",
+      "type": "choice_b",
+      "x": 0.4,
+      "y": 0.7,
+      "width": 0.2,
+      "height": 0.15,
+      "label": "继续"
+    }
+  ],
+  "ghost_sources": [
+    {
+      "id": "ghost_parallel_platform",
+      "type": "distant",
+      "image": "/images/ghosts/G6_parallel_platform.png",
+      "opacity": 0.4,
+      "position": { "x": 0.5, "y": 0.4 }
+    }
+  ],
+  "next_node": 7
+}
