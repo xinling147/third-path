@@ -89,7 +89,7 @@ export default function SceneEngine({
     const [ghostImage, status] = useImage(ghost.imageUrl, 'anonymous');
     const isLoaded = status === 'loaded';
 
-    if (!isLoaded) return null;
+    if (!isLoaded || !ghostImage) return null;
 
     return (
       <KonvaImage

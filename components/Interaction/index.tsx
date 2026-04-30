@@ -4,7 +4,11 @@ import React, { useState, useRef, useEffect, useCallback } from 'react';
 import { Hotspot, type InteractionProps } from '../../lib/types';
 import { useGameStore } from '../../store/gameStore';
 import { Stage, Layer, Image as KonvaImage } from 'react-konva';
-import useImage from 'use-image';
+import {
+  toRelativePoint,
+  findHotspotAtRelativePoint,
+  findNearestHotspotInPixels,
+} from './hit-testing.mjs';
 
 // ============================================================================
 // Types (local to this file)
@@ -184,8 +188,10 @@ interface HotspotUIProps {
 }
 
 function HotspotUI({ x, y, width, height, icon, label, type, image_overlay }: HotspotUIProps) {
-  const [overlayImage] = useImage(image_overlay || '', 'anonymous');
   const [isHovered, setIsHovered] = useState(false);
+  const overlayImageSrc = image_overlay
+    ? image_overlay.startsWith('/') ? image_overlay : `/images/${image_overlay}`
+    : '';
 
   // Convert relative coords (0-1) to absolute for Konva
   // We'll use percentage-based positioning via a container ref
@@ -285,9 +291,9 @@ function HotspotUI({ x, y, width, height, icon, label, type, image_overlay }: Ho
         </div>
       )}
 
-      {image_overlay && overlayImage && (
+      {overlayImageSrc && (
         <img
-          src={overlayImage}
+          src={overlayImageSrc}
           alt=""
           style={{
             position: 'absolute',
@@ -347,35 +353,19 @@ const InteractionComponent: React.FC<InteractionProps> = ({
     idleState.hoveredHotspot
   );
 
-  const isPointInHotspot = useCallback((pointX: number, pointY: number, hotspot: Hotspot): boolean => {
-    return pointX >= hotspot.x && pointX <= hotspot.x + hotspot.width &&
-           pointY >= hotspot.y && pointY <= hotspot.y + hotspot.height;
-  }, []);
-
   const findHotspotAtPoint = useCallback((pointX: number, pointY: number): Hotspot | null => {
-    for (let i = hotspots.length - 1; i >= 0; i--) {
-      if (isPointInHotspot(pointX, pointY, hotspots[i])) return hotspots[i];
-    }
-    return null;
-  }, [hotspots, isPointInHotspot]);
+    return findHotspotAtRelativePoint(pointX, pointY, hotspots) as Hotspot | null;
+  }, [hotspots]);
 
-  const detectGapTrigger = useCallback((pointX: number, pointY: number): Hotspot | null => {
-    let nearest: Hotspot | null = null;
-    let minDist = Infinity;
-    hotspots.forEach(h => {
-      const cx = h.x + h.width / 2, cy = h.y + h.height / 2;
-      const dist = Math.sqrt(Math.pow(pointX - cx, 2) + Math.pow(pointY - cy, 2));
-      if (dist < minDist) { minDist = dist; nearest = h; }
-    });
-    if (nearest && minDist < 50 && !findHotspotAtPoint(pointX, pointY)) return nearest;
-    return null;
-  }, [hotspots, findHotspotAtPoint]);
+  const detectGapTrigger = useCallback((pointX: number, pointY: number, rect: DOMRect): Hotspot | null => {
+    return findNearestHotspotInPixels(pointX, pointY, hotspots, rect, 50) as Hotspot | null;
+  }, [hotspots]);
 
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
     const rect = containerRef.current?.getBoundingClientRect();
     if (!rect) return;
-    const x = e.clientX - rect.left, y = e.clientY - rect.top;
-    const hotspot = findHotspotAtPoint(x, y);
+    const point = toRelativePoint(e.clientX, e.clientY, rect);
+    const hotspot = findHotspotAtPoint(point.x, point.y);
     setIdleState(prev => {
       if (hotspot && !prev.isHovering) return { isHovering: true, hoveredHotspot: hotspot, hoverStartTime: Date.now() };
       if (!hotspot && prev.isHovering) return { isHovering: false, hoveredHotspot: null, hoverStartTime: null };
@@ -388,8 +378,10 @@ const InteractionComponent: React.FC<InteractionProps> = ({
     if (zoomState.isActive) { deactivateZoom(); return; }
     const rect = containerRef.current?.getBoundingClientRect();
     if (!rect) return;
-    const x = e.clientX - rect.left, y = e.clientY - rect.top;
-    const hotspot = findHotspotAtPoint(x, y);
+    const pixelX = e.clientX - rect.left;
+    const pixelY = e.clientY - rect.top;
+    const point = toRelativePoint(e.clientX, e.clientY, rect);
+    const hotspot = findHotspotAtPoint(point.x, point.y);
 
     if (hotspot) {
       if (observationTimerRef.current) { clearTimeout(observationTimerRef.current); setIsObserving(false); }
@@ -402,7 +394,7 @@ const InteractionComponent: React.FC<InteractionProps> = ({
           onThirdPathTrigger?.('gap', hotspot);
           break;
         case 'zoom':
-          activateZoom(e.clientX, e.clientY, x, y);
+          activateZoom(e.clientX, e.clientY, pixelX, pixelY);
           setIsObserving(true);
           observationTimerRef.current = setTimeout(() => {
             if (isObservingRef.current) onThirdPathTrigger?.('observation', hotspot);
@@ -416,7 +408,7 @@ const InteractionComponent: React.FC<InteractionProps> = ({
       }
     } else {
       useGameStore.getState().incrementBehavior('edge_click_count');
-      const gapHotspot = detectGapTrigger(x, y);
+      const gapHotspot = detectGapTrigger(pixelX, pixelY, rect);
       if (gapHotspot) onThirdPathTrigger?.('gap', gapHotspot);
     }
   }, [zoomState.isActive, deactivateZoom, findHotspotAtPoint, onHotspotClick, onThirdPathTrigger, activateZoom, detectGapTrigger]);
